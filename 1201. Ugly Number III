@@ -1,0 +1,44 @@
+import math
+
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+        
+        
+        def gcd(x, y):
+            return math.gcd(x, y)
+        
+        def lcm(x, y):
+            return (x * y) // gcd(x, y)
+        
+        
+        lcm_ab = lcm(a, b)
+        lcm_bc = lcm(b, c)
+        lcm_ac = lcm(a, c)
+        lcm_abc = lcm(lcm_ab, c)
+        
+        
+        def count(x):
+            return (
+                (x // a) + 
+                (x // b) + 
+                (x // c) - 
+                (x // lcm_ab) - 
+                (x // lcm_bc) - 
+                (x // lcm_ac) + 
+                (x // lcm_abc)
+            )
+        
+        
+        low = 1
+        high = 2 * 10**9
+        ans = high
+        
+        while low <= high:
+            mid = (low + high) // 2
+            if count(mid) >= n:
+                ans = mid
+                high = mid - 1  
+            else:
+                low = mid + 1
+                
+        return ans
