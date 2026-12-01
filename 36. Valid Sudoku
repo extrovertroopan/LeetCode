@@ -1,0 +1,27 @@
+class Solution:
+    def isValidSudoku(self, board: list[list[str]]) -> bool:
+        seen = set()
+        
+        for r in range(9):
+            for c in range(9):
+                val = board[r][c]
+                
+                # Skip empty cells
+                if val == ".":
+                    continue
+                
+                # Define unique representations for row, column, and 3x3 sub-box
+                row_entry = f"row {r} has {val}"
+                col_entry = f"col {c} has {val}"
+                box_entry = f"box {(r // 3) * 3 + (c // 3)} has {val}"
+                
+                # If any of these entries already exist in our set, the board is invalid
+                if row_entry in seen or col_entry in seen or box_entry in seen:
+                    return False
+                
+                # Otherwise, add them to the set
+                seen.add(row_entry)
+                seen.add(col_entry)
+                seen.add(box_entry)
+                
+        return True
